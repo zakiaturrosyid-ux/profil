@@ -1,0 +1,11 @@
+﻿RewriteEngine On
+
+# Lewatkan file dan folder yang memang ada.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Profil dengan tiga segmen: /profil/nama/kelas/cita-cita
+RewriteRule ^profil/([^/]+)/([^/]+)/([^/]+)/?$ profil.php/$1/$2/$3 [L,QSA]
+
+# Tetap dukung /profil.php/nama/kelas/cita-cita pada Apache.
